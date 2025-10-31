@@ -1,0 +1,18 @@
+services:
+  gravwell:
+    image: "gravwell/gravwell:latest"
+    restart: always
+    ports:
+      # frontend
+      - 8999:80
+      # backend
+      - 4023:4023
+    volumes:
+      - ./stage/backend/license:/opt/gravwell/etc/license
+    environment:
+      - GRAVWELL_INGEST_AUTH=${GRAVWELL_INGEST_AUTH:?Missing server URL}
+      # Leaving these to defaults, set them up if debugging search agent or frontend
+      - GRAVWELL_CONTROL_AUTH=MyControlSecret
+      - GRAVWELL_SEARCHAGENT_AUTH=MySearchAgentAuth
+      # Disable to have less noise when testing ingesters
+      - DISABLE_simple_relay=true
