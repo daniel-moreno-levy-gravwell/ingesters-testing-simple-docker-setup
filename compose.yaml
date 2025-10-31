@@ -1,5 +1,7 @@
 services:
   gravwell:
+    # For the cutting edge
+    # image: "gravwell/beta:latest"
     image: "gravwell/gravwell:latest"
     restart: always
     ports:
